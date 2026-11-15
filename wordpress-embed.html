@@ -109,7 +109,7 @@
 
 <div class="jl-wrap" style="width:100%; max-width:1100px; margin:0 auto; padding:0 8px;">
 
-  <div class="jl-crt">
+  <div class="jl-crt" id="jl-start">
     <div>
       <div class="jl-rad">&gt; git clone Laboration-1 Laboration-2<span class="jl-ok">OK</span></div>
       <div class="jl-rad">&gt; java org.example.CliApp<span class="jl-ok">BIBLIOTEK</span></div>
@@ -176,3 +176,14 @@
     <a href="https://github.com/elitrobban89/Java-labbar" target="_blank" rel="noopener">Webbtjänsten på GitHub</a>
   </div>
 </div>
+
+<script>
+  // Scrolla ner till terminalrutan (git clone ...) när sidan laddas
+  window.addEventListener('load', function () {
+    if (location.hash || window.scrollY > 0) return;
+    var el = document.getElementById('jl-start');
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.scrollY - 20;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+</script>
